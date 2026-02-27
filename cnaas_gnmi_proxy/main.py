@@ -55,14 +55,18 @@ async def gnmic_get(request: GnmicGetRequest):
         request.path,
     ]
 
+    process = None
     try:
         process = await asyncio.create_subprocess_exec(
             *cmd,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
         )
-        stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=30)
+        stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=settings.gnmi_timeout)
     except asyncio.TimeoutError:
+        if process:
+            process.kill()
+            await process.wait()
         raise HTTPException(status_code=504, detail="gnmic command timed out")
     except FileNotFoundError:
         raise HTTPException(status_code=500, detail="gnmic binary not found on server")
