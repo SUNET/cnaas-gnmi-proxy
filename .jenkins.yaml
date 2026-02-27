@@ -1,0 +1,15 @@
+#
+# Jenkins pipeline for CNaaS-gnmi-proxy
+#
+
+disabled: false
+
+extra_jobs:
+  - name: cnaas-gnmi-proxy
+    builders:
+      - docker
+    docker_name: cnaas/gnmi-proxy
+    docker_context_dir: .
+    docker_tags:
+      - "v0.1"
+
