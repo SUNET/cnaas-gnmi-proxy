@@ -2,7 +2,7 @@
 # Jenkins pipeline for CNaaS-gnmi-proxy
 #
 
-disabled: false
+disabled: true
 
 extra_jobs:
   - name: cnaas-gnmi-proxy
